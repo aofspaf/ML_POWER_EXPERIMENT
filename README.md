@@ -8,7 +8,7 @@
 ml_power_experiment/
 ├── data/
 │   ├── train.csv
-│   └── tes.csv   # 若老师给的是 test.csv，也可在命令中修改
+│   └── tes.csv   
 ├── experiment.py
 ├── prepare_split.py
 └── requirements.txt
@@ -16,13 +16,13 @@ ml_power_experiment/
 
 CSV 至少应包含日期/时间列和 `global_active_power`。代码也会自动使用作业中列出的其他电力与天气字段。
 Météo-France 当前月度 CSV 的 `RR` 已经以 mm 表示，并精确到 0.1 mm；例如
-`49.5` 表示 49.5 mm，代码不会再次除以 10。
+`49.5` 表示 49.5 mm，代码会再次除以 10。
 
 从UCI原始分钟数据生成按日训练/测试文件（最后365个完整日作为测试集）：
 
 ```bash
 python prepare_split.py --power household_power_consumption.txt \
-  --weather MENS_departement_92_periode_1950-2024.csv.gz \
+  --weather MENS_departement_92_periode_1950-2024.csv \
   --out-dir data
 ```
 
@@ -42,13 +42,6 @@ python experiment.py \
   --horizons 90 365 \
   --seeds 42 43 44 45 46 \
   --epochs 100 --patience 15
-```
-
-快速检查代码和数据流程（不作为最终结果）：
-
-```bash
-python experiment.py --train-csv data/train.csv --test-csv data/tes.csv \
-  --models lstm --horizons 90 --seeds 42 --epochs 2 --patience 1
 ```
 
 结果位于 `outputs/`：

@@ -1,0 +1,25 @@
+{
+  "train_csv": "data/train.csv",
+  "test_csv": "data/tes.csv",
+  "models": [
+    "lstm"
+  ],
+  "horizons": [
+    90
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_len": 90,
+  "epochs": 100,
+  "patience": 15,
+  "batch_size": 32,
+  "lr": 0.001,
+  "val_ratio": 0.15,
+  "test_stride": 1,
+  "output_dir": "outputs_lstm_h90"
+}
